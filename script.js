@@ -11,8 +11,26 @@ const count = document.querySelector('#count');
 const answer = document.querySelector('#answer');
 const answerText = document.querySelector('#answerText');
 const orbStage = document.querySelector('.orb-stage');
+const crystal = document.querySelector('#crystal');
 let mode = 'yesno';
 let timer;
+
+function toggleFocusMode() {
+  const active = document.body.classList.toggle('focus-mode');
+  crystal.setAttribute('aria-expanded', String(active));
+  crystal.setAttribute('aria-label', active ? 'Kristallkugel verkleinern' : 'Kristallkugel vergrößern');
+}
+
+crystal.addEventListener('click', toggleFocusMode);
+crystal.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggleFocusMode();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) toggleFocusMode();
+});
 
 cards.forEach(card => card.addEventListener('click', () => {
   mode = card.dataset.mode;
