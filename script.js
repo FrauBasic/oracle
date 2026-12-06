@@ -10,6 +10,7 @@ const options = document.querySelector('#options');
 const count = document.querySelector('#count');
 const answer = document.querySelector('#answer');
 const answerText = document.querySelector('#answerText');
+const orbStage = document.querySelector('.orb-stage');
 let mode = 'yesno';
 let timer;
 
@@ -31,6 +32,7 @@ question.addEventListener('input', () => count.textContent = question.value.leng
 document.querySelector('#closeReading').addEventListener('click', () => {
   clearTimeout(timer);
   reading.classList.remove('open','thinking');
+  orbStage.classList.remove('thinking');
 });
 document.querySelector('#again').addEventListener('click', () => {
   answer.hidden = true;
@@ -47,11 +49,14 @@ form.addEventListener('submit', event => {
   form.hidden = true;
   answer.hidden = true;
   reading.classList.add('thinking');
+  orbStage.classList.add('thinking');
   document.querySelector('#crystal').scrollIntoView({behavior:'smooth',block:'center'});
   timer = setTimeout(() => {
-    const responses = ['Ja','Nein','Vielleicht','Frag später noch einmal','Das Schicksal ist unentschlossen','Die Zeichen stehen günstig','Wage es'];
+    const responses = ['Ja','Nein','Unbedingt','Auf keinen Fall','Das Schicksal ist dagegen','Die Zeichen stehen günstig','Wage es', 'Wage es nicht'];
     answerText.textContent = mode === 'choose' ? choices[Math.floor(Math.random() * choices.length)] : responses[Math.floor(Math.random() * responses.length)];
     reading.classList.remove('thinking');
+    orbStage.classList.remove('thinking');
     answer.hidden = false;
+    answer.scrollIntoView({behavior:'smooth', block:'center'});
   }, 2000);
 });
