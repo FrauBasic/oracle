@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#09090c" />
+  <meta name="description" content="Du fragst. Das Schicksal entscheidet. Tritt ein in das digitale Orakel." />
+  <title>Das Orakel — Du fragst. Das Schicksal entscheidet.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="grain"></div><div class="stars"></div><div class="mist mist-one"></div><div class="mist mist-two"></div></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Das Orakel – Startseite"><span class="brand-mark">✳</span><span>ORAKEL<span class="brand-dot">.</span></span></a>
+    <div class="header-note"><span class="status-dot"></span> DIE ZEICHEN SIND BEREIT</div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> EIN MOMENT ZWISCHEN DEN WELTEN <span></span></p>
+        <h1 id="title">DAS <em>ORAKEL</em></h1>
+        <p class="subtitle">Du fragst. Das Schicksal entscheidet.</p>
+      </div>
+
+      <div class="orb-stage" aria-label="Leuchtende Kristallkugel">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orb-shadow"></div>
+        <div class="crystal" id="crystal">
+          <div class="crystal-shine"></div><div class="crystal-cloud cloud-a"></div><div class="crystal-cloud cloud-b"></div>
+          <div class="crystal-core"><span>✧</span></div><div class="crystal-glint">✦</div>
+        </div>
+        <div class="orb-base"><span></span><i></i></div>
+        <span class="rune rune-one">ᛟ</span><span class="rune rune-two">☽</span><span class="rune rune-three">✧</span>
+      </div>
+
+      <div class="choice-heading"><span></span> WÄHLE DEINEN WEG <span></span></div>
+      <div class="choices">
+        <button class="choice-card" data-mode="yesno">
+          <span class="card-index">01 <span>—</span> KLARE FRAGE</span>
+          <span class="card-symbol symbol-eye">◉</span>
+          <span class="card-title">Ja oder Nein?</span>
+          <span class="card-description">Für die Fragen, die dich nicht loslassen.</span>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="choice-card" data-mode="choose">
+          <span class="card-index">02 <span>—</span> ZWISCHEN DEN ZEILEN</span>
+          <span class="card-symbol symbol-star">✳</span>
+          <span class="card-title">Entscheide für mich!</span>
+          <span class="card-description">Wenn alle Wege offen und keiner klar ist.</span>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+      <p class="hero-footnote"><span>✧</span> MANCHMAL IST DIE FRAGE SCHON DIE ANTWORT <span>✧</span></p>
+    </section>
+
+    <section class="reading" id="reading" aria-live="polite" aria-label="Orakel befragen">
+      <button class="close-reading" id="closeReading" aria-label="Schließen">×</button>
+      <p class="eyebrow" id="formEyebrow"><span></span> SPRICH DEINE FRAGE AUS <span></span></p>
+      <h2 id="formTitle">Was möchtest du wissen?</h2>
+      <form id="oracleForm">
+        <div id="questionWrap" class="input-wrap">
+          <label for="question">DEINE FRAGE</label>
+          <input id="question" maxlength="180" placeholder="Soll ich heute Abend Pizza bestellen?" autocomplete="off" />
+          <span class="input-count"><span id="count">0</span>/180</span>
+        </div>
+        <div id="optionsWrap" class="input-wrap options-wrap" hidden>
+          <label for="options">DEINE MÖGLICHKEITEN <span>MIT KOMMA TRENNEN</span></label>
+          <input id="options" maxlength="180" placeholder="Berge, Meer, Zuhause bleiben" autocomplete="off" />
+        </div>
+        <button class="ask-button" type="submit"><span>Das Orakel befragen</span><span class="button-glyph">✧</span></button>
+      </form>
+      <div class="answer" id="answer" hidden>
+        <span class="answer-label">DIE ZEICHEN SPRECHEN</span>
+        <p id="answerText"></p>
+        <button id="again" class="again">NOCH EINMAL FRAGEN <span>↻</span></button>
+      </div>
+      <p class="reading-hint">ATME EIN. LASS DIE FRAGE LOS.</p>
+    </section>
+  </main>
+  <footer><span>© DAS ORAKEL</span><span>WAS GESCHRIEBEN STEHT, FINDEST DU IN DIR.</span><span>✳</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
